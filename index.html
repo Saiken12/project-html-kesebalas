@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDKT buat Cewe 💖</title>
+  <!-- font & icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #ffe9f4 0%, #ffd9e8 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* floating hearts background */
+    .heart-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .heart-bg i {
+      position: absolute;
+      color: rgba(255, 120, 160, 0.15);
+      font-size: 40px;
+      animation: floatHeart 12s infinite linear;
+    }
+
+    @keyframes floatHeart {
+      0% { transform: translateY(110vh) rotate(0deg); opacity: 0.4; }
+      100% { transform: translateY(-20vh) rotate(360deg); opacity: 0.1; }
+    }
+
+    /* main card */
+    .card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 42px;
+      padding: 32px 26px;
+      max-width: 560px;
+      width: 100%;
+      box-shadow: 0 25px 50px rgba(200, 80, 120, 0.2),
+                  0 0 0 2px rgba(255, 255, 255, 0.6) inset;
+      border: 1px solid rgba(255, 200, 220, 0.7);
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      transition: 0.3s;
+    }
+
+    /* avatar/photo area */
+    .photo-frame {
+      width: 130px;
+      height: 130px;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, #ffb6c9, #ff8da1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(255, 120, 150, 0.4);
+      border: 4px solid white;
+      transition: 0.3s;
+    }
+
+    .photo-frame i {
+      font-size: 64px;
+      color: white;
+      text-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #b3405a;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .subhead {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #d45c7a;
+      background: rgba(255, 220, 230, 0.6);
+      display: inline-block;
+      padding: 6px 20px;
+      border-radius: 40px;
+      margin-bottom: 22px;
+      border: 1px dashed #ff9eb5;
+    }
+
+    /* pesan */
+    .message-box {
+      background: #fff5f9;
+      border-radius: 30px;
+      padding: 24px 20px;
+      margin-bottom: 28px;
+      border: 1px solid #ffc1d4;
+      box-shadow: 0 6px 14px rgba(255, 140, 170, 0.1);
+    }
+
+    #dynamicMessage {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #9e3b55;
+      line-height: 1.5;
+      min-height: 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+
+    .typing-effect {
+      border-right: 3px solid #ff7a9a;
+      padding-right: 6px;
+      animation: blinkCursor 0.8s infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 100% { border-color: transparent; }
+      50% { border-color: #ff7a9a; }
+    }
+
+    /* tombol-tombol */
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .btn {
+      border: none;
+      background: white;
+      padding: 14px 24px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: 0.25s ease;
+      box-shadow: 0 6px 12px rgba(200, 80, 120, 0.15);
+      border: 1px solid #ffd0dd;
+      color: #b3405a;
+      flex: 1 1 auto;
+      min-width: 150px;
+    }
+
+    .btn i {
+      font-size: 1.2rem;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: #ff7a9a;
+      color: white;
+      border: 1px solid #ff7a9a;
+      box-shadow: 0 10px 18px rgba(255, 100, 130, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: #f56284;
+      transform: scale(1.02);
+    }
+
+    .btn-outline:hover {
+      background: #fff0f5;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 20px rgba(200, 80, 120, 0.25);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-no {
+      background: #f0e6ea;
+      color: #a0526b;
+      border: 1px solid #e6c8d2;
+      position: relative;
+    }
+
+    /* love meter & interaksi */
+    .love-meter {
+      margin-top: 28px;
+      background: #ffeef4;
+      border-radius: 50px;
+      padding: 6px;
+      border: 1px solid #ffb7cb;
+    }
+
+    .meter-fill {
+      height: 16px;
+      width: 0%;
+      background: linear-gradient(90deg, #ff9bb6, #ff5b82);
+      border-radius: 50px;
+      transition: width 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+      box-shadow: 0 0 8px #ff8aa8;
+    }
+
+    .meter-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #b3405a;
+      margin-top: 6px;
+      padding: 0 6px;
+    }
+
+    /* modal / popup konfirmasi */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(180, 100, 130, 0.3);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.25s;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-box {
+      background: white;
+      max-width: 340px;
+      width: 90%;
+      padding: 28px 22px;
+      border-radius: 40px;
+      text-align: center;
+      box-shadow: 0 30px 50px rgba(170, 70, 100, 0.3);
+      transform: scale(0.9);
+      transition: 0.25s;
+      border: 2px solid #ffc1d4;
+    }
+
+    .modal-overlay.active .modal-box {
+      transform: scale(1);
+    }
+
+    .modal-box i {
+      font-size: 50px;
+      color: #ff5b82;
+      margin-bottom: 12px;
+    }
+
+    .modal-box h3 {
+      color: #b3405a;
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      color: #b86b82;
+      margin-bottom: 22px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .modal-btn {
+      background: #ff7a9a;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 6px 14px rgba(255, 90, 130, 0.4);
+      width: 100%;
+    }
+
+    .modal-btn:hover {
+      background: #f56284;
+    }
+
+    /* responsive */
+    @media (max-width: 480px) {
+      .card { padding: 24px 18px; }
+      h1 { font-size: 1.8rem; }
+      .btn { padding: 12px 16px; min-width: 120px; font-size: 0.9rem; }
+      #dynamicMessage { font-size: 1rem; }
+      .photo-frame { width: 110px; height: 110px; }
+      .photo-frame i { font-size: 54px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- floating hearts -->
+  <div class="heart-bg" id="heartBg"></div>
+
+  <!-- card utama -->
+  <div class="card">
+    <div class="photo-frame">
+      <i class="fas fa-heart"></i>
+    </div>
+
+    <h1>Hai, Cewek cantik ✨</h1>
+    <div class="subhead">
+      <i class="fas fa-rose" style="margin-right: 6px;"></i> aku pengen banget kenal kamu lebih dekat
+
+    </div>
+
+    <!-- pesan dinamis -->
+    <div class="message-box">
+      <div id="dynamicMessage">Kamu manis banget, tau nggak? 🥰</div>
+    </div>
+
+    <!-- tombol aksi -->
+    <div class="button-group">
+      <button class="btn btn-primary" id="btnLove">
+        <i class="fas fa-heart"></i> Aku suka kamu
+      </button>
+      <button class="btn btn-outline btn-no" id="btnNo">
+        <i class="fas fa-meh"></i> Nggak dulu
+      </button>
+    </div>
+
+    <!-- love meter -->
+    <div class="love-meter">
+      <div class="meter-fill" id="meterFill" style="width: 20%;"></div>
+    </div>
+    <div class="meter-label">
+      <span><i class="fas fa-heart" style="color:#ff5b82;"></i> Level PDKT</span>
+      <span id="meterPercent">20%</span>
+    </div>
+  </div>
+
+  <!-- modal konfirmasi -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <i class="fas fa-heart-circle-check"></i>
+      <h3>Yeay! 💖</h3>
+      <p id="modalMessage">Makasih ya udah mau. Aku janji bakal jadi yang terbaik buat kamu.</p>
+      <button class="modal-btn" id="modalClose">Tutup</button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // === elemen ===
+      const dynamicMessage = document.getElementById('dynamicMessage');
+      const btnLove = document.getElementById('btnLove');
+      const btnNo = document.getElementById('btnNo');
+      const meterFill = document.getElementById('meterFill');
+      const meterPercent = document.getElementById('meterPercent');
+      const modalOverlay = document.getElementById('modalOverlay');
+      const modalMessage = document.getElementById('modalMessage');
+      const modalClose = document.getElementById('modalClose');
+      const heartBg = document.getElementById('heartBg');
+
+      // === state ===
+      let loveLevel = 20;        // 0 - 100
+      let messageIndex = 0;
+      let typingTimer = null;
+      let noClickCount = 0;      // untuk respons tombol "nggak"
+
+      // daftar pesan (PDKT)
+      const messages = [
+        "Kamu manis banget, tau nggak? 🥰",
+        "Senyum kamu bikin hariku cerah 🌞",
+        "Boleh nggak aku kenalan lebih deket? 😊",
+        "Aku suka cara kamu ngobrol, asik! 💬",
+        "Jangan bosan ya sama aku... 🥺",
+        "Kamu itu spesial buat aku ✨",
+        "Mau jalan bareng nggak? ☕",
+        "Aku janji bakal bikin kamu nyaman 💕",
+      ];
+
+      // pesan untuk tombol "nggak" (lucu/PDKT)
+      const noMessages = [
+        "Yah... nggak apa-apa, aku tunggu ya 😊",
+        "Aku masih berharap loh... 🥺",
+        "Nggak apa-apa, aku sabar kok 💪",
+        "Kamu pasti butuh waktu, aku ngerti 😌",
+        "Tapi aku nggak akan nyerah gitu aja 🔥",
+        "Coba pikir lagi deh... 😉",
+        "Aku baik-baik aja kok walau ditolak 🥲",
+        "Nggak dulu? Yaudah, besok lagi ya 😁",
+      ];
+
+      // === fungsi update meter & love level ===
+      function updateMeter(level) {
+        // batasi 0-100
+        loveLevel = Math.min(100, Math.max(0, level));
+        meterFill.style.width = loveLevel + '%';
+        meterPercent.textContent = loveLevel + '%';
+        // jika 100% beri efek
+        if (loveLevel >= 100) {
+          meterFill.style.background = 'linear-gradient(90deg, #ff4d6d, #ff1a4f)';
+        } else {
+          meterFill.style.background = 'linear-gradient(90deg, #ff9bb6, #ff5b82)';
+        }
+      }
+
+      // === efek mengetik untuk pesan ===
+      function typeMessage(text, callback) {
+        if (typingTimer) clearInterval(typingTimer);
+        dynamicMessage.classList.add('typing-effect');
+        dynamicMessage.textContent = '';
+        let i = 0;
+        typingTimer = setInterval(() => {
+          if (i < text.length) {
+            dynamicMessage.textContent += text.charAt(i);
+            i++;
+          } else {
+            clearInterval(typingTimer);
+            dynamicMessage.classList.remove('typing-effect');
+            if (callback) callback();
+          }
+        }, 40);
+      }
+
+      // === ganti pesan dengan efek mengetik ===
+      function changeMessage() {
+        messageIndex = (messageIndex + 1) % messages.length;
+        typeMessage(messages[messageIndex]);
+      }
+
+      // === inisialisasi awal ===
+      function initMessage() {
+        dynamicMessage.textContent = messages[0];
+        dynamicMessage.classList.remove('typing-effect');
+      }
+
+      // === tombol LOVE ===
+      btnLove.addEventListener('click', function() {
+        // naikkan love level
+        loveLevel = Math.min(100, loveLevel + 20);
+        updateMeter(loveLevel);
+
+        // ganti pesan ke lebih romantis
+        const loveMessages = [
+          "Aku beneran suka sama kamu 💗",
+          "Kamu itu alasan aku senyum tiap hari 😊",
+          "Mau nggak jadi pacar aku? (serius) 💐",
+          "Aku nggak mau kamu ilang, please 🥺",
+          "Kamu udah buka hati aku, loh 🔓❤️",
+          "Aku ingin kenal kamu lebih dalam 💞",
+        ];
+        const randomLoveMsg = loveMessages[Math.floor(Math.random() * loveMessages.length)];
+        typeMessage(randomLoveMsg);
+
+        // jika love level penuh, munculkan modal
+        if (loveLevel >= 100) {
+          modalMessage.innerHTML = 'Kamu udah <b>100%</b> di hati aku! <br> Mau kan jadi pacarku? 💖💐';
+          modalOverlay.classList.add('active');
+          // beri efek hati berjatuhan (tambahan)
+          createHeartRain();
+        } else {
+          // efek suara? (tidak ada audio, hanya visual)
+        }
+      });
+
+      // === tombol NO ===
+      btnNo.addEventListener('click', function() {
+        noClickCount++;
+        // kurangi love level sedikit (tapi nggak sampai 0, min 5)
+        loveLevel = Math.max(5, loveLevel - 8);
+        updateMeter(loveLevel);
+
+        // pilih pesan dari noMessages
+        const msg = noMessages[(noClickCount - 1) % noMessages.length];
+        typeMessage(msg);
+
+        // jika love level rendah, ganti warna
+        if (loveLevel < 20) {
+          meterFill.style.background = 'linear-gradient(90deg, #d9a0b0, #c97b92)';
+        } else {
+          meterFill.style.background = 'linear-gradient(90deg, #ff9bb6, #ff5b82)';
+        }
+
+        // efek tombol menjauh? (opsional: tombol no bergeser sedikit)
+        if (noClickCount % 3 === 0) {
+          btnNo.style.transform = 'translateX(6px)';
+          setTimeout(() => { btnNo.style.transform = 'translateX(-6px)'; }, 150);
+          setTimeout(() => { btnNo.style.transform = 'translateX(0)'; }, 300);
+        }
+      });
+
+      // === modal close ===
+      modalClose.addEventListener('click', function() {
+        modalOverlay.classList.remove('active');
+      });
+
+      // klik overlay juga menutup modal
+      modalOverlay.addEventListener('click', function(e) {
+        if (e.target === modalOverlay) {
+          modalOverlay.classList.remove('active');
+        }
+      });
+
+      // === floating hearts di background ===
+      function createFloatingHearts() {
+        const heartCount = 18;
+        for (let i = 0; i < heartCount; i++) {
+          const heart = document.createElement('i');
+          heart.className = 'fas fa-heart';
+          heart.style.left = Math.random() * 100 + '%';
+          heart.style.fontSize = (Math.random() * 30 + 16) + 'px';
+          heart.style.animationDuration = (Math.random() * 8 + 8) + 's';
+          heart.style.animationDelay = (Math.random() * 8) + 's';
+          heart.style.opacity = Math.random() * 0.2 + 0.1;
+          heartBg.appendChild(heart);
+        }
+      }
+
+      // hujan hati saat modal muncul (bonus)
+      function createHeartRain() {
+        for (let i = 0; i < 15; i++) {
+          const heart = document.createElement('i');
+          heart.className = 'fas fa-heart';
+          heart.style.position = 'fixed';
+          heart.style.left = Math.random() * 100 + '%';
+          heart.style.top = '-10%';
+          heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+          heart.style.color = '#ff5b82';
+          heart.style.opacity = '0.7';
+          heart.style.zIndex = '1000';
+          heart.style.pointerEvents = 'none';
+          heart.style.transition = 'transform 2s ease-in, opacity 2s';
+          document.body.appendChild(heart);
+          
+          // animasi jatuh manual
+          setTimeout(() => {
+            heart.style.transform = `translateY(110vh) rotate(${Math.random() * 360}deg)`;
+            heart.style.opacity = '0';
+          }, 50);
+          
+          // hapus setelah animasi
+          setTimeout(() => {
+            heart.remove();
+          }, 2500);
+        }
+      }
+
+      // === Inisialisasi ===
+      initMessage();
+      createFloatingHearts();
+      updateMeter(loveLevel);
+
+      // variasi pesan otomatis setiap 12 detik (biar hidup)
+      setInterval(() => {
+        // hanya ganti jika tidak sedang mengetik & tidak di modal
+        if (!typingTimer && !modalOverlay.classList.contains('active')) {
+          changeMessage();
+        }
+      }, 12000);
+
+      // tambahkan beberapa efek suara? (tidak, karena tanpa file audio)
+    })();
+  </script>
+</body>
+</html>
